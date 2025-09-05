@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="OpenSans-Medium.ttf">
+            <string>OpenSans-Medium</string>
+        </array>
+        <array key="OpenSans-Semibold.ttf">
+            <string>OpenSans-Semibold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="AlertPopUpAction" customModule="SaNaay" customModuleProvider="target">
+            <connections>
+                <outlet property="btn_Continue" destination="sKY-hI-8Dv" id="CM5-hw-ApU"/>
+                <outlet property="btn_Skip" destination="ay5-Ss-tCI" id="K7E-hg-hoT"/>
+                <outlet property="lbl_Continue" destination="qgp-gW-Mii" id="AG7-CP-zDf"/>
+                <outlet property="lbl_Skip" destination="FqM-Do-ezN" id="cD5-bG-fn0"/>
+                <outlet property="lbl_title" destination="xZ5-Hf-jwV" id="PWI-hq-suA"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+                <outlet property="view_main" destination="LYN-eT-9Dz" id="UuR-5t-RqP"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xqG-P6-ibx">
+                    <rect key="frame" x="0.0" y="25" width="393" height="827"/>
+                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                    <connections>
+                        <action selector="btn_close_action:" destination="-1" eventType="touchUpInside" id="Gmd-nK-dFs"/>
+                    </connections>
+                </button>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LYN-eT-9Dz">
+                    <rect key="frame" x="20" y="346.33333333333331" width="353" height="184.33333333333331"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Want to complete patient's vikriti test by naadi questions?" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xZ5-Hf-jwV">
+                            <rect key="frame" x="25" y="25.000000000000004" width="303" height="49.333333333333343"/>
+                            <fontDescription key="fontDescription" name="OpenSans-Semibold" family="Open Sans" pointSize="18"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sKY-hI-8Dv" customClass="UIControl">
+                            <rect key="frame" x="185.66666666666663" y="109.33333333333337" width="142.33333333333337" height="45"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Continue" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qgp-gW-Mii">
+                                    <rect key="frame" x="21.999999999999993" y="12.333333333333316" width="98.333333333333314" height="20.666666666666671"/>
+                                    <fontDescription key="fontDescription" name="OpenSans-Medium" family="Open Sans" pointSize="15"/>
+                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                            <color key="backgroundColor" name="Greennnn"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="45" id="La4-bh-fFL"/>
+                                <constraint firstItem="qgp-gW-Mii" firstAttribute="centerY" secondItem="sKY-hI-8Dv" secondAttribute="centerY" id="NIm-qH-Lxh"/>
+                                <constraint firstAttribute="trailing" secondItem="qgp-gW-Mii" secondAttribute="trailing" constant="22" id="VNs-fA-IHc"/>
+                                <constraint firstItem="qgp-gW-Mii" firstAttribute="leading" secondItem="sKY-hI-8Dv" secondAttribute="leading" constant="22" id="djY-ma-vCO"/>
+                            </constraints>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                    <real key="value" value="20"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                                    <real key="value" value="1"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                                    <color key="value" name="Text Gray"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                            <connections>
+                                <action selector="btn_Continue_action:" destination="-1" eventType="touchUpInside" id="J5x-Wv-2pm"/>
+                            </connections>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ay5-Ss-tCI" customClass="UIControl">
+                            <rect key="frame" x="25" y="109.33333333333337" width="142.66666666666666" height="45"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Skip" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FqM-Do-ezN">
+                                    <rect key="frame" x="22.000000000000007" y="12.333333333333316" width="98.666666666666686" height="20.666666666666671"/>
+                                    <fontDescription key="fontDescription" name="OpenSans-Medium" family="Open Sans" pointSize="15"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <constraints>
+                                <constraint firstAttribute="trailing" secondItem="FqM-Do-ezN" secondAttribute="trailing" constant="22" id="0bl-FM-KuN"/>
+                                <constraint firstItem="FqM-Do-ezN" firstAttribute="leading" secondItem="ay5-Ss-tCI" secondAttribute="leading" constant="22" id="9mj-mm-Sxr"/>
+                                <constraint firstItem="FqM-Do-ezN" firstAttribute="centerY" secondItem="ay5-Ss-tCI" secondAttribute="centerY" id="GiE-hk-f2P"/>
+                                <constraint firstAttribute="height" constant="45" id="xOo-Fk-wuB"/>
+                            </constraints>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                    <real key="value" value="20"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                                    <real key="value" value="1"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                                    <color key="value" name="Greennnn"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                            <connections>
+                                <action selector="btn_Skip_action:" destination="-1" eventType="touchUpInside" id="JUS-22-mGf"/>
+                            </connections>
+                        </view>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="ay5-Ss-tCI" firstAttribute="top" secondItem="sKY-hI-8Dv" secondAttribute="top" id="46K-ln-dsa"/>
+                        <constraint firstItem="ay5-Ss-tCI" firstAttribute="leading" secondItem="LYN-eT-9Dz" secondAttribute="leading" constant="25" id="EIO-Ov-opZ"/>
+                        <constraint firstAttribute="bottom" secondItem="ay5-Ss-tCI" secondAttribute="bottom" constant="30" id="Fds-tU-xnb"/>
+                        <constraint firstItem="xZ5-Hf-jwV" firstAttribute="leading" secondItem="LYN-eT-9Dz" secondAttribute="leading" constant="25" id="PaA-gZ-xJN"/>
+                        <constraint firstItem="ay5-Ss-tCI" firstAttribute="width" secondItem="sKY-hI-8Dv" secondAttribute="width" id="UK9-Ig-iej"/>
+                        <constraint firstItem="sKY-hI-8Dv" firstAttribute="top" secondItem="xZ5-Hf-jwV" secondAttribute="bottom" constant="35" id="cA5-zi-Zyn"/>
+                        <constraint firstAttribute="trailing" secondItem="xZ5-Hf-jwV" secondAttribute="trailing" constant="25" id="kwE-P6-s6j"/>
+                        <constraint firstAttribute="trailing" secondItem="sKY-hI-8Dv" secondAttribute="trailing" constant="25" id="mbs-sO-BE4"/>
+                        <constraint firstItem="sKY-hI-8Dv" firstAttribute="leading" secondItem="ay5-Ss-tCI" secondAttribute="trailing" constant="18" id="me4-0X-tyr"/>
+                        <constraint firstItem="xZ5-Hf-jwV" firstAttribute="top" secondItem="LYN-eT-9Dz" secondAttribute="top" constant="25" id="yZ6-2Q-yhP"/>
+                    </constraints>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                            <real key="value" value="16"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="LYN-eT-9Dz" firstAttribute="centerY" secondItem="xqG-P6-ibx" secondAttribute="centerY" id="89C-R7-q1R"/>
+                <constraint firstItem="LYN-eT-9Dz" firstAttribute="centerY" secondItem="fnl-2z-Ty3" secondAttribute="centerY" id="FPS-4e-nhV"/>
+                <constraint firstItem="LYN-eT-9Dz" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="20" id="cfE-vk-ShI"/>
+                <constraint firstItem="xqG-P6-ibx" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="chH-Gw-KPJ"/>
+                <constraint firstAttribute="bottom" secondItem="xqG-P6-ibx" secondAttribute="bottom" id="jhg-AN-RAr"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="LYN-eT-9Dz" secondAttribute="trailing" constant="20" id="kHd-lj-73I"/>
+                <constraint firstAttribute="trailing" secondItem="xqG-P6-ibx" secondAttribute="trailing" id="wvS-g1-rDO"/>
+            </constraints>
+            <point key="canvasLocation" x="136.64122137404578" y="19.718309859154932"/>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="Greennnn">
+            <color red="0.1803921568627451" green="0.40784313725490196" blue="0.17254901960784313" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Text Gray">
+            <color red="0.46666666666666667" green="0.46666666666666667" blue="0.46666666666666667" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
