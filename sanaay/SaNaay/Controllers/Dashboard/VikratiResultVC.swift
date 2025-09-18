@@ -11,6 +11,7 @@ import WebKit
 
 class VikratiResultVC: UIViewController, WKNavigationDelegate, WKUIDelegate, delegate_selection_Action {
     
+    var str_pdf_name = ""
     var str_K_presentage_Cloud = ""
     var str_P_presentage_Cloud = ""
     var str_V_presentage_Cloud = ""
@@ -569,6 +570,9 @@ extension VikratiResultVC {
     }
     
     func goToshowingreport(report_link: String) {
+        let arr_pdfname = report_link.components(separatedBy: "/")
+        self.str_pdf_name = "sanaay_d_report_\(arr_pdfname.last ?? "1").pdf"
+        
         ShowProgressHud(message: AppMessage.plzWait)
         self.webView_iPad.uiDelegate = self
         self.webView_iPad.navigationDelegate = self
@@ -585,14 +589,64 @@ extension VikratiResultVC {
     //MARK: - WEB VIEW DELEGATE
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
 
-        DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 8.0) {
-            DismissProgressHud()
-            let vc = ReportVC.instantiate(fromAppStoryboard: .Assessment)
-            vc.screenFrom = .direct_back
-            vc.str_reportLink = self.webView_iPad.accessibilityValue ?? ""
-            self.navigationController?.pushViewController(vc, animated: true)
+//        DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 8.0) {
+//            DismissProgressHud()
+//            let vc = ReportVC.instantiate(fromAppStoryboard: .Assessment)
+//            vc.screenFrom = .direct_back
+//            vc.str_reportLink = self.webView_iPad.accessibilityValue ?? ""
+//            self.navigationController?.pushViewController(vc, animated: true)
+//        }
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) {
+            self.exportToPDF()
         }
         
+    }
+    
+    func exportToPDF() {
+        let config = WKPDFConfiguration()
+        
+        self.webView_iPad.createPDF(configuration: config) { result in
+            switch result {
+            case .success(let data):
+                // Save PDF in Documents
+                let docPath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+                let fileURL = docPath.appendingPathComponent(self.str_pdf_name)
+
+                do {
+                    
+                    // ✅ Remove old file if exists
+                    if FileManager.default.fileExists(atPath: fileURL.path) {
+                        try FileManager.default.removeItem(at: fileURL)
+                        print("🗑 Old PDF removed: \(fileURL)")
+                    }
+                    
+                    
+                    try data.write(to: fileURL)
+                    print("✅ PDF Saved at: \(fileURL)")
+                    self.moveReportScreen(pdf_fileURL: fileURL)
+                    
+                } catch {
+                    print("❌ Failed to save PDF: \(error.localizedDescription)")
+                    Utils.showAlertOkController(title: "", message: "Failed to load PDF", buttons: ["Ok"]) { success in
+                    }
+                }
+
+            case .failure(let error):
+                print("❌ Failed to create PDF: \(error.localizedDescription)")
+                Utils.showAlertOkController(title: "", message: "Failed to load PDF", buttons: ["Ok"]) { success in
+                }
+            }
+        }
+    }
+    
+    func moveReportScreen(pdf_fileURL: URL? = nil) {
+        DismissProgressHud()
+        let vc = ReportVC.instantiate(fromAppStoryboard: .Assessment)
+        vc.documentURL = pdf_fileURL
+        vc.screenFrom = .direct_back
+        vc.str_reportLink = pdf_fileURL?.absoluteString ?? ""
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     func openPopup_forAskCompleteAssessment() {

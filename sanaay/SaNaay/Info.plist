@@ -31,6 +31,8 @@
 	</array>
 	<key>FirebaseAutomaticScreenReportingEnabled</key>
 	<false/>
+	<key>FirebaseAppDelegateProxyEnabled</key>
+	<false/>
 	<key>isfirebaseProxyEnable</key>
 	<false/>
 	<key>NSAllowsArbitraryLoads</key>

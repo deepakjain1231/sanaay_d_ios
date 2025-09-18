@@ -12,6 +12,7 @@ import WebKit
 
 class PatientHistoryVC: UIViewController, WKNavigationDelegate, SFSafariViewControllerDelegate, WKUIDelegate, delegate_selection_Action {
     
+    var str_pdf_name = ""
     var arr_Data = [PatientListDataResponse?]()
     @IBOutlet weak var tbl_view: UITableView!
     @IBOutlet weak var view_SearchBG: UIView!
@@ -22,6 +23,8 @@ class PatientHistoryVC: UIViewController, WKNavigationDelegate, SFSafariViewCont
     @IBOutlet weak var constraint_view_Search_HEIGHT: NSLayoutConstraint!
     
     @IBOutlet weak var webView_iPad: WKWebView!
+    var documentInteractionController: UIDocumentInteractionController?
+    
     private let viewModel: RegisterViewModel = RegisterViewModel()
     
     override func viewDidLoad() {
@@ -237,7 +240,7 @@ extension PatientHistoryVC {
 }
 
     //MARK: - UITableView Delegste Datasourcr Method
-extension PatientHistoryVC: UITableViewDelegate, UITableViewDataSource {
+extension PatientHistoryVC: UITableViewDelegate, UITableViewDataSource, UIDocumentInteractionControllerDelegate {
     
     func numberOfSections(in tableView: UITableView) -> Int {
         return 1
@@ -298,11 +301,14 @@ extension PatientHistoryVC: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let str_Vikriti = self.arr_Data[indexPath.row]?.vikriti ?? "-"
         var str_report = self.arr_Data[indexPath.row]?.report_link ?? ""
-        str_report = str_report.replacingOccurrences(of: "ViewResult", with: "ViewResultios")//Temp added
+        //str_report = str_report.replacingOccurrences(of: "ViewResult", with: "ViewResultios")//Temp added
         if str_Vikriti != "" {
             
             if str_report != "" {
-                ShowProgressHud(message: AppMessage.plzWait)
+                let arr_pdfname = str_report.components(separatedBy: "/")
+                self.str_pdf_name = "sanaay_d_report_\(arr_pdfname.last ?? "1").pdf"
+                
+                ShowProgressHud(message: AppMessage.repoerLoading)
                 self.webView_iPad.uiDelegate = self
                 self.webView_iPad.navigationDelegate = self
                 self.webView_iPad.accessibilityValue = str_report
@@ -324,15 +330,100 @@ extension PatientHistoryVC: UITableViewDelegate, UITableViewDataSource {
     //MARK: - WEB VIEW DELEGATE
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
 
-        DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 8.0) {
-            DismissProgressHud()
-            
-            let vc = ReportVC.instantiate(fromAppStoryboard: .Assessment)
-            vc.str_reportLink = self.webView_iPad.accessibilityValue ?? ""
-            self.navigationController?.pushViewController(vc, animated: true)
+//        DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 8.0) {
+//            DismissProgressHud()
+//            
+////            let vc = ReportVC.instantiate(fromAppStoryboard: .Assessment)
+////            vc.str_reportLink = self.webView_iPad.accessibilityValue ?? ""
+////            self.navigationController?.pushViewController(vc, animated: true)
+//        }
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) {
+            self.exportToPDF()
         }
         
     }
+    
+
+   // Helper for showing error messages
+   func showError(_ message: String) {
+       DispatchQueue.main.async {
+           let alert = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
+           alert.addAction(UIAlertAction(title: "OK", style: .default))
+           self.present(alert, animated: true)
+       }
+   }
+    
+    // MARK: - Export to PDF
+    // MARK: - Export to PDF with Pagination
+//    func exportToPDF() {
+//        let patientName = "John_Doe_\(Int(Date().timeIntervalSince1970))"
+//        let fileName = "\(patientName)_SaNaaY_Report.pdf"
+//        
+//        webView_iPad.exportAsMultipagePDF(fileName: fileName, completion: { fileURL in
+//            guard let fileURL = fileURL else { return }
+//            DismissProgressHud()
+//            let activityVC = UIActivityViewController(activityItems: ["SaaNay Report", fileURL], applicationActivities: nil)
+//            self.present(activityVC, animated: true)
+//        })
+//        
+//    }
+
+    func exportToPDF() {
+        let config = WKPDFConfiguration()
+        
+        self.webView_iPad.createPDF(configuration: config) { result in
+            switch result {
+            case .success(let data):
+                // Save PDF in Documents
+                let docPath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+                let fileURL = docPath.appendingPathComponent(self.str_pdf_name)
+
+                do {
+                    
+                    // ✅ Remove old file if exists
+                    if FileManager.default.fileExists(atPath: fileURL.path) {
+                        try FileManager.default.removeItem(at: fileURL)
+                        print("🗑 Old PDF removed: \(fileURL)")
+                    }
+                    
+                    
+                    try data.write(to: fileURL)
+                    print("✅ PDF Saved at: \(fileURL)")
+                    self.moveReportScreen(pdf_fileURL: fileURL)
+                    
+                } catch {
+                    print("❌ Failed to save PDF: \(error.localizedDescription)")
+                    Utils.showAlertOkController(title: "", message: "Failed to load PDF", buttons: ["Ok"]) { success in
+                    }
+                }
+
+            case .failure(let error):
+                print("❌ Failed to create PDF: \(error.localizedDescription)")
+                Utils.showAlertOkController(title: "", message: "Failed to load PDF", buttons: ["Ok"]) { success in
+                }
+            }
+        }
+    }
+    
+    func moveReportScreen(pdf_fileURL: URL? = nil) {
+        DismissProgressHud()
+//        if let url = pdf_fileURL {
+//            documentInteractionController = UIDocumentInteractionController(url: url)
+//            documentInteractionController?.delegate = self
+//            documentInteractionController?.presentPreview(animated: true)
+//        }
+        
+        let vc = ReportVC.instantiate(fromAppStoryboard: .Assessment)
+        vc.documentURL = pdf_fileURL
+        vc.str_reportLink = pdf_fileURL?.absoluteString ?? ""
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    // Required delegate method
+        func documentInteractionControllerViewControllerForPreview(_ controller: UIDocumentInteractionController) -> UIViewController {
+            return self
+        }
     
     func safariViewControllerDidFinish(_ controller: SFSafariViewController) {
         controller.dismiss(animated: true, completion: nil)
@@ -427,3 +518,131 @@ extension PatientHistoryVC: UITableViewDelegate, UITableViewDataSource {
 }
 
 
+
+extension WKWebView {
+    
+    func exportAsMultipagePDF(fileName: String, completion: @escaping (URL?) -> Void) {
+            // Ensure web content is fully loaded & layout complete
+            self.evaluateJavaScript("document.body.scrollHeight") { result, error in
+                guard let scrollHeight = result as? CGFloat, error == nil else {
+                    completion(nil)
+                    return
+                }
+
+                let printFormatter = self.viewPrintFormatter()
+                let renderer = UIPrintPageRenderer()
+                renderer.addPrintFormatter(printFormatter, startingAtPageAt: 0)
+
+                // A4 @ 72 DPI
+                let pageWidth: CGFloat = 595.2
+                let pageHeight: CGFloat = 841.8
+                let pageFrame = CGRect(x: 0, y: 0, width: pageWidth, height: pageHeight)
+
+                renderer.setValue(NSValue(cgRect: pageFrame), forKey: "paperRect")
+                renderer.setValue(NSValue(cgRect: pageFrame), forKey: "printableRect")
+
+                // 🔑 Force renderer to know how tall content is
+                let contentHeight = scrollHeight * (pageWidth / self.scrollView.contentSize.width)
+                let pageCount = Int(ceil(contentHeight / pageHeight))
+
+                let pdfData = NSMutableData()
+                UIGraphicsBeginPDFContextToData(pdfData, .zero, nil)
+
+                for pageIndex in 0..<pageCount {
+                    UIGraphicsBeginPDFPage()
+                    renderer.drawPage(at: pageIndex, in: UIGraphicsGetPDFContextBounds())
+                }
+
+                UIGraphicsEndPDFContext()
+
+                let docsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+                let pdfURL = docsURL.appendingPathComponent(fileName)
+
+                do {
+                    try pdfData.write(to: pdfURL, options: .atomic)
+                    completion(pdfURL)
+                } catch {
+                    print("❌ Error writing PDF: \(error)")
+                    completion(nil)
+                }
+            }
+        }
+    
+//    func exportAsMultipagePDF(fileName: String, completion: @escaping (URL?) -> Void) {
+//        let printFormatter = self.viewPrintFormatter()
+//        printFormatter.perPageContentInsets = .zero
+//        printFormatter.drawsBackgrounds = true   // ✅ show background colors/images
+//
+//        let renderer = UIPrintPageRenderer()
+//        renderer.addPrintFormatter(printFormatter, startingAtPageAt: 0)
+//
+//        // A4 size @ 72 DPI
+//        let pageWidth: CGFloat = 595.2
+//        let pageHeight: CGFloat = 841.8
+//        let pageFrame = CGRect(x: 0, y: 0, width: pageWidth, height: pageHeight)
+//
+//        renderer.setValue(NSValue(cgRect: pageFrame), forKey: "paperRect")
+//        renderer.setValue(NSValue(cgRect: pageFrame), forKey: "printableRect")
+//
+//        let pdfData = NSMutableData()
+//        UIGraphicsBeginPDFContextToData(pdfData, .zero, nil)
+//
+//        for pageIndex in 0..<renderer.numberOfPages {
+//            UIGraphicsBeginPDFPage()
+//            renderer.drawPage(at: pageIndex, in: UIGraphicsGetPDFContextBounds())
+//        }
+//
+//        UIGraphicsEndPDFContext()
+//
+//        let docsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+//        let pdfURL = docsURL.appendingPathComponent(fileName)
+//
+//        do {
+//            try pdfData.write(to: pdfURL, options: .atomic)
+//            completion(pdfURL)
+//        } catch {
+//            print("❌ Error writing PDF: \(error)")
+//            completion(nil)
+//        }
+//    }
+}
+
+class PDFGenerator {
+    static func exportMultipagePDF(from webView: WKWebView, fileName: String, completion: @escaping (URL?) -> Void) {
+        
+        let printFormatter = webView.viewPrintFormatter()
+        let renderer = UIPrintPageRenderer()
+        renderer.addPrintFormatter(printFormatter, startingAtPageAt: 0)
+
+        // A4 size at 72 DPI
+        let pageWidth: CGFloat = 595.2
+        let pageHeight: CGFloat = 841.8
+        let pageFrame = CGRect(x: 0, y: 0, width: pageWidth, height: pageHeight)
+
+        // Paper & printable rect → full A4, no margins (like Android NO_MARGINS)
+        renderer.setValue(NSValue(cgRect: pageFrame), forKey: "paperRect")
+        renderer.setValue(NSValue(cgRect: pageFrame), forKey: "printableRect")
+
+        let pdfData = NSMutableData()
+        UIGraphicsBeginPDFContextToData(pdfData, .zero, nil)
+
+        for pageIndex in 0 ..< renderer.numberOfPages {
+            UIGraphicsBeginPDFPage()
+            renderer.drawPage(at: pageIndex, in: UIGraphicsGetPDFContextBounds())
+        }
+
+        UIGraphicsEndPDFContext()
+
+        // Save file
+        let docsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+        let pdfURL = docsURL.appendingPathComponent(fileName)
+
+        do {
+            try pdfData.write(to: pdfURL, options: .atomic)
+            completion(pdfURL)
+        } catch {
+            print("❌ Error saving PDF: \(error)")
+            completion(nil)
+        }
+    }
+}
