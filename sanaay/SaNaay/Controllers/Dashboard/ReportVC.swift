@@ -71,14 +71,17 @@ class ReportVC: UIViewController, WKNavigationDelegate, SFSafariViewControllerDe
         self.webView.navigationDelegate = self
         self.webView_iPad.navigationDelegate = self
         
-        if let url = documentURL {
-            let request = URLRequest(url: url)
-            self.webView.load(request)
-            self.webView_iPad.load(request)
+        DispatchQueue.main.async {
+            if let url = self.documentURL {
+                let request = URLRequest(url: url)
+                self.webView.load(request)
+                self.webView_iPad.load(request)
+            }
+            else {
+                DismissProgressHud()
+            }
         }
-        else {
-            DismissProgressHud()
-        }
+    
     }
     
     //MARK: - UIButton Action
@@ -105,6 +108,13 @@ class ReportVC: UIViewController, WKNavigationDelegate, SFSafariViewControllerDe
         }
     }
     
+    //MARK: - WEB VIEW DELEGATE
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        print("✅ HTML loaded, but wait for JS rendering...")
+        self.is_loaded  = true
+        DismissProgressHud()
+    }
+    
 
     // Helper for showing error messages
     func showError(_ message: String) {
@@ -115,17 +125,6 @@ class ReportVC: UIViewController, WKNavigationDelegate, SFSafariViewControllerDe
         }
     }
 
-    
-    
-    
-    //MARK: - WEB VIEW DELEGATE
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        //DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 2.0) {
-            DismissProgressHud()
-            //self.injectCSS()
-            self.is_loaded  = true
-        //}
-    }
     
     
 //    private func saveAsPDF() {

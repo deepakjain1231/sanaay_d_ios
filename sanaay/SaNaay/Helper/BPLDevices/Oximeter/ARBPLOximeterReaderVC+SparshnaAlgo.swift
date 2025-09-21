@@ -200,6 +200,14 @@ extension ARSparshnaAlgo {
         let avgHR = Double(oximeterPulseArray.reduce(0, +)) / Double(oximeterPulseArray.count)
         let mean_HR = avgHR
         
+        if self.arrHeartRates.count == 0 {
+            showSingleAlert(Title: "", Message: "Something went wrong, Please try again later", buttonTitle: "Ok") {
+                self.fromVC?.navigationController?.popViewController(animated: true)
+            }
+            return
+        }
+        
+        
         let Rythm = self.getTalaValue()
         //self.HRVCalculationAlgo(ppgData: aRed_HR, samplingRate: sampleFrequency, numFrame: acounter, mean_HR: Int(mean_HR)) ;
         
