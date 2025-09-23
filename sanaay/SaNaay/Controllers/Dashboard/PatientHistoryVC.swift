@@ -300,7 +300,7 @@ extension PatientHistoryVC: UITableViewDelegate, UITableViewDataSource, UIDocume
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let str_Vikriti = self.arr_Data[indexPath.row]?.vikriti ?? "-"
-        var str_report = self.arr_Data[indexPath.row]?.report_link ?? ""
+        let str_report = self.arr_Data[indexPath.row]?.report_link ?? ""
         //str_report = str_report.replacingOccurrences(of: "ViewResult", with: "ViewResultios")//Temp added
         if str_Vikriti != "" {
             

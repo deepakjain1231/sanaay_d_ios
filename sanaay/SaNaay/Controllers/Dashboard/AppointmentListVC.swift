@@ -263,7 +263,7 @@ extension AppointmentListVC: UITableViewDelegate, UITableViewDataSource {
         
         cell.didTappedonViewReport = { (sender) in
             let str_Vikriti = self.arr_Data[indexPath.row]?.vikriti ?? ""
-            var str_report = self.arr_Data[indexPath.row]?.report_link ?? ""
+            let str_report = self.arr_Data[indexPath.row]?.report_link ?? ""
             //str_report = str_report.replacingOccurrences(of: "ViewResult", with: "ViewResultios")//Temp added
             
             if str_Vikriti != "" {

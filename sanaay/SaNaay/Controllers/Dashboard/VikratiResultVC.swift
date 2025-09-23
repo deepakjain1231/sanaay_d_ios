@@ -557,7 +557,7 @@ extension VikratiResultVC {
                     }
                     var strreporrtlink = dataaa[0]["report_link"] as? String ?? ""
                     debugPrint(dataaa[0]["report_link"] as? String ?? "")
-                    strreporrtlink = strreporrtlink.replacingOccurrences(of: "ViewResult", with: "ViewResultios")//Temp added
+                    //strreporrtlink = strreporrtlink.replacingOccurrences(of: "ViewResult", with: "ViewResultios")//Temp added
                     self.goToshowingreport(report_link: strreporrtlink)
                 }
                 
@@ -609,7 +609,7 @@ extension VikratiResultVC {
             guard let self = self else { return }
             print("📄 Page fully loaded, exporting PDF...")
             
-            DispatchQueue.main.asyncAfter(deadline: .now() + 8.0) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 6.0) {
                 self.exportToPDF()
             }
         }

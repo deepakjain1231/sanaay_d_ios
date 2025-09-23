@@ -515,7 +515,7 @@ extension ScheduleAppoinmentVC {
                     }
                     var strreporrtlink = dataaa[0]["report_link"] as? String ?? ""
                     debugPrint(dataaa[0]["report_link"] as? String ?? "")
-                    strreporrtlink = strreporrtlink.replacingOccurrences(of: "ViewResult", with: "ViewResultios")//Temp added
+                    //strreporrtlink = strreporrtlink.replacingOccurrences(of: "ViewResult", with: "ViewResultios")//Temp added
                     self.goToshowingreport(report_link: strreporrtlink)
                 }
                 
